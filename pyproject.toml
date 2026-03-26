@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pctorch"
+version = "0.1.0"
+description = "Predictive coding layers and training utilities built on PyTorch."
+readme = "README.md"
+requires-python = ">=3.10"
+keywords = ["predictive-coding", "pytorch", "deep-learning", "neural-networks"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "torch>=2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "build>=1.2",
+  "pytest>=7.4",
+]
+examples = [
+  "torchvision>=0.15",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.package-data]
+pctorch = ["py.typed"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["pctorch*"]
